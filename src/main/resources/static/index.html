@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TicketHub</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">TicketHub</div>
+        <div id="userControls" class="user-controls hidden">
+            <span id="userBadge" class="badge"></span>
+            <button id="logoutBtn" class="btn btn-secondary btn-sm" type="button">Logout</button>
+        </div>
+    </header>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <main class="container">
+        <section id="authSection" class="auth-section">
+            <div class="card auth-card">
+                <div class="tabs">
+                    <button id="showLoginTab" class="tab active" type="button">Login</button>
+                    <button id="showRegisterTab" class="tab" type="button">Register</button>
+                </div>
+
+                <form id="loginForm" class="form">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input id="loginUsername" type="text" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input id="loginPassword" type="password" required autocomplete="current-password">
+                    </div>
+                    <button class="btn btn-primary" type="submit">Login</button>
+                    <div class="demo-accounts">
+                        <span>Demo accounts:</span>
+                        <button type="button" class="btn btn-outline btn-xs" data-demo="customer">Customer</button>
+                        <button type="button" class="btn btn-outline btn-xs" data-demo="organizer">Organizer</button>
+                        <button type="button" class="btn btn-outline btn-xs" data-demo="admin">Admin</button>
+                    </div>
+                </form>
+
+                <form id="registerForm" class="form hidden">
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input id="regUsername" type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regFullName">Full Name</label>
+                        <input id="regFullName" type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input id="regPassword" type="password" required>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Register</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="appSection" class="hidden">
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-view="events" type="button">Events</button>
+                <button class="nav-tab" data-view="reservations" type="button">Reservations</button>
+                <button class="nav-tab admin-only hidden" data-view="users" type="button">Users</button>
+                <button class="nav-tab admin-only hidden" data-view="stats" type="button">Statistics</button>
+                <button class="nav-tab" data-view="jwt" type="button">JWT</button>
+            </nav>
+
+            <div id="eventsView" class="view">
+                <div class="toolbar">
+                    <form id="searchForm" class="search-form">
+                        <input id="searchInput" type="text" placeholder="Search events...">
+                        <button class="btn btn-secondary" type="submit">Search</button>
+                    </form>
+                    <button id="newEventBtn" class="btn btn-primary staff-only hidden" type="button">+ New event</button>
+                </div>
+                <div id="eventsGrid" class="grid"></div>
+            </div>
+
+            <div id="reservationsView" class="view hidden">
+                <div id="reservationsList" class="list"></div>
+            </div>
+
+            <div id="usersView" class="view hidden">
+                <div class="toolbar">
+                    <h2>Users</h2>
+                    <button id="newUserBtn" class="btn btn-primary" type="button">+ New user</button>
+                </div>
+                <div id="usersList" class="list"></div>
+            </div>
+
+            <div id="statsView" class="view hidden">
+                <h2>Statistics</h2>
+                <div id="statsGrid" class="grid stats-grid"></div>
+            </div>
+
+            <div id="jwtView" class="view hidden">
+                <div class="card">
+                    <div class="toolbar">
+                        <h2>JWT Inspector</h2>
+                        <button id="tamperJwtBtn" class="btn btn-danger btn-sm" type="button">Test Tampered Token</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Raw Token</label>
+                        <textarea id="jwtRaw" rows="3" readonly></textarea>
+                    </div>
+                    <div class="jwt-parts">
+                        <div class="form-group">
+                            <label>Header</label>
+                            <pre id="jwtHeader"></pre>
+                        </div>
+                        <div class="form-group">
+                            <label>Payload</label>
+                            <pre id="jwtPayload"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modalOverlay" class="modal-overlay hidden">
+        <div class="modal card">
+            <div class="modal-header">
+                <h3 id="modalTitle"></h3>
+                <button id="modalClose" class="btn btn-secondary btn-xs" type="button">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="/assets/app.js"></script>
+</body>
+</html>
